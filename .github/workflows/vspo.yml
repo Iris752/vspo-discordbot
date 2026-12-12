@@ -15,6 +15,17 @@ concurrency:
   group: vspo-delivery
   cancel-in-progress: false
 jobs:
+  schedule_disabled:
+    name: Scheduled delivery is disabled
+    if: github.event_name == 'schedule' && vars.VSPO_ENABLED != 'true'
+    permissions: {}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Explain why this run did not deliver
+        run: |
+          echo '::notice::Scheduled delivery requires the repository variable VSPO_ENABLED=true. This run did not contact Discord.'
+          echo 'Scheduled delivery is off. Set the repository variable `VSPO_ENABLED` to `true` only when the intended Discord webhook is configured.' >> "$GITHUB_STEP_SUMMARY"
   notify:
     if: github.ref_name == github.event.repository.default_branch && (github.event_name == 'workflow_dispatch' || vars.VSPO_ENABLED == 'true')
     runs-on: ubuntu-latest
@@ -22,6 +33,11 @@ jobs:
     env:
       LIVE: ${{ github.event_name == 'schedule' || inputs.mode == 'send' }}
     steps:
+      - name: Report scheduled delivery setting in preview
+        if: env.LIVE != 'true'
+        env:
+          SCHEDULE_ENABLED: ${{ vars.VSPO_ENABLED == 'true' }}
+        run: echo "Scheduled delivery enabled - $SCHEDULE_ENABLED"
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.repository.default_branch }}
