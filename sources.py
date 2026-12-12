@@ -95,6 +95,9 @@ def parse(name, data):
             img = html.fromstring(field("summary")).xpath("string(.//img/@src)")
         yield dict(
             row(field("title"), url, dt, img, field("source")),
+            tags=(
+                [t.text for t in e.findall("{*}tag") if t.text] if name == SHOP else []
+            ),
             limited=any(t.text == "終了日指定あり" for t in e.findall("{*}tag")),
         )
 
