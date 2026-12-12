@@ -56,7 +56,42 @@ def norm(t):
     return unicodedata.normalize("NFKC", t).lower()
 
 
+EN_NAMES = (
+    "青月レミア",
+    "黒刃アリヤ",
+    "地崎ジラ",
+    "美暮ナリン",
+    "ソラリリコ",
+    "涼上エリス",
+    "梅園ジュノ",
+    "remiaaotsuki",
+    "aryakuroha",
+    "jirajisaki",
+    "narinmikure",
+    "rikosolari",
+    "erissuzukami",
+    "junoumezono",
+)
+
+
+def en_only(item):
+    # Keep JP members' own uploads and explicitly mixed announcements.
+    if item["name"] in MEMBERS:
+        return False
+    text = norm(" ".join([item["title"], *item.get("tags", [])]))
+    compact = re.sub(r"[\s・_!-]+", "", text)
+    if any(name in compact for name in MEMBERS) or re.search(
+        r"(?:vspo|ぶいすぽっ?)!?\s*jp(?![a-z])|日本(?:勢|組|メンバー)|日英合同|(?:en\s*[×&+/]\s*jp|jp\s*[×&+/]\s*en)(?![a-z])", text
+    ):
+        return False
+    return any(name in compact for name in EN_NAMES) or bool(
+        re.search(r"(?:vspo|ぶいすぽっ?)[!\s_-]*en(?:glish)?(?![a-z])", text)
+    )
+
+
 def category(i):
+    if en_only(i):
+        return
     n, t = i["name"], norm(i["title"])
     if n == SHOP:
         if "抽選応募ページ" in t:
@@ -200,7 +235,11 @@ def refresh(rows, state, now):
         ):
             targets[i["url"]] = {k: i[k] for k in ("title", "img", "src", "name")}
             targets[i["url"]]["date"] = i["date"].isoformat()
+    excluded = {i["url"] for i in rows if i["name"] == SHOP and en_only(i)}
     for url, v in list(cache.items()):
+        if url in excluded or en_only(v):
+            del cache[url]
+            continue
         if now - date(v["date"]) > timedelta(days=90) or (
             v["end"] and date(v["end"]) < now - timedelta(days=2)
         ):
@@ -233,6 +272,8 @@ def refresh(rows, state, now):
 def plan(rows, state, now):
     cache = state.get("products", {})
     for url, v in cache.items():
+        if en_only(v):
+            continue
         if not v["end"] or now - date(v["checked"]) > timedelta(hours=24):
             continue
         end = date(v["end"])
