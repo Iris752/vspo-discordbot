@@ -1,5 +1,8 @@
 name: VSPO Information
 on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/vspo.yml']
   schedule:
     - cron: '13,43 * * * *'
   workflow_dispatch:
@@ -15,6 +18,18 @@ concurrency:
   group: vspo-delivery
   cancel-in-progress: false
 jobs:
+  check_setting:
+    name: Check scheduled delivery switch (no delivery)
+    if: github.event_name == 'push'
+    permissions: {}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Classify the Actions variable without exposing its contents
+        env:
+          SWITCH: ${{ vars.VSPO_ENABLED == '' && 'unset' || vars.VSPO_ENABLED == 'true' && 'true' || vars.VSPO_ENABLED == 'false' && 'false' || 'invalid' }}
+        run: |
+          echo "VSPO_ENABLED=$SWITCH" | tee -a "$GITHUB_STEP_SUMMARY"
   schedule_disabled:
     name: Scheduled delivery is disabled
     if: github.event_name == 'schedule' && vars.VSPO_ENABLED != 'true'
@@ -27,7 +42,7 @@ jobs:
           echo '::notice::Scheduled delivery requires the repository variable VSPO_ENABLED=true. This run did not contact Discord.'
           echo 'Scheduled delivery is off. Set the repository variable `VSPO_ENABLED` to `true` only when the intended Discord webhook is configured.' >> "$GITHUB_STEP_SUMMARY"
   notify:
-    if: github.ref_name == github.event.repository.default_branch && (github.event_name == 'workflow_dispatch' || vars.VSPO_ENABLED == 'true')
+    if: github.ref_name == github.event.repository.default_branch && (github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && vars.VSPO_ENABLED == 'true'))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
