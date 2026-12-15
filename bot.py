@@ -127,8 +127,9 @@ def keys(i):
     values = [i["url"]]
     if i["name"] not in MEMBERS and i["name"] not in (SHOP, YT):
         values.append(re.sub(r"[^\w]", "", t))
+        rounds = re.findall(r"第\s*([0-9一二三四五六七八九十]+)\s*弾", t)
         if "ぶいすぽ" in t and not re.search(
-            r"第[0-9一二三]+弾|再販|締切|終了|開始|延期|変更|追加|中止", t
+            r"再販|締切|終了|開始|延期|変更|追加|中止|訂正|お詫び|不具合|当選|発送", t
         ):
             for partner in (
                 "スト6",
@@ -140,7 +141,14 @@ def keys(i):
             ):
                 for event in ("くじ", "コラボカフェ", "ポップアップ", "スタンプラリー"):
                     if partner in t and event in t:
-                        values.append("ぶいすぽ" + partner + event)
+                        if not rounds:
+                            values.append("ぶいすぽ" + partner + event)
+                        elif event == "くじ" and len(set(rounds)) == 1:
+                            # A prize reveal can reach multiple publishers on the same day.
+                            # Keep different rounds, corrections and later updates separate.
+                            values.append(
+                                f"ぶいすぽ{partner}{event}第{rounds[0]}弾/{i['date'].date()}"
+                            )
     return [hashlib.sha256(v.encode()).hexdigest() for v in values if v]
 
 
