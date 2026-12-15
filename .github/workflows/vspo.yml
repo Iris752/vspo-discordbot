@@ -1,5 +1,6 @@
 name: VSPO Information
 on:
+  # Changes to this file verify the same gate as a schedule, in preview mode.
   push:
     branches: [main]
     paths: ['.github/workflows/vspo.yml']
@@ -18,41 +19,40 @@ concurrency:
   group: vspo-delivery
   cancel-in-progress: false
 jobs:
-  check_setting:
-    name: Check scheduled delivery switch (no delivery)
-    if: github.event_name == 'push'
-    permissions: {}
-    runs-on: ubuntu-latest
-    timeout-minutes: 2
-    steps:
-      - name: Classify the Actions variable without exposing its contents
-        env:
-          SWITCH: ${{ vars.VSPO_ENABLED == '' && 'unset' || vars.VSPO_ENABLED == 'true' && 'true' || vars.VSPO_ENABLED == 'false' && 'false' || 'invalid' }}
-        run: |
-          echo "VSPO_ENABLED=$SWITCH" | tee -a "$GITHUB_STEP_SUMMARY"
   schedule_disabled:
     name: Scheduled delivery is disabled
-    if: github.event_name == 'schedule' && vars.VSPO_ENABLED != 'true'
+    if: github.event_name != 'workflow_dispatch' && !(vars.VSPO_ENABLED == 'true' || (vars.VSPO_ENABLED == '' && github.repository == 'Iris752/vspo-discordbot'))
     permissions: {}
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
       - name: Explain why this run did not deliver
         run: |
-          echo '::notice::Scheduled delivery requires the repository variable VSPO_ENABLED=true. This run did not contact Discord.'
+          echo '::notice::Scheduled delivery is disabled. This run did not contact Discord.'
           echo 'Scheduled delivery is off. Set the repository variable `VSPO_ENABLED` to `true` only when the intended Discord webhook is configured.' >> "$GITHUB_STEP_SUMMARY"
   notify:
-    if: github.ref_name == github.event.repository.default_branch && (github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && vars.VSPO_ENABLED == 'true'))
+    # Unset means enabled only here. 'false' and unrecognized values keep it off.
+    if: >-
+      github.ref_name == github.event.repository.default_branch &&
+      (github.event_name == 'workflow_dispatch' ||
+       vars.VSPO_ENABLED == 'true' ||
+       (vars.VSPO_ENABLED == '' && github.repository == 'Iris752/vspo-discordbot'))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
-      LIVE: ${{ github.event_name == 'schedule' || inputs.mode == 'send' }}
+      LIVE: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'send') }}
     steps:
-      - name: Report scheduled delivery setting in preview
-        if: env.LIVE != 'true'
+      - name: Report scheduled delivery setting
         env:
-          SCHEDULE_ENABLED: ${{ vars.VSPO_ENABLED == 'true' }}
-        run: echo "Scheduled delivery enabled - $SCHEDULE_ENABLED"
+          SWITCH: ${{ vars.VSPO_ENABLED == '' && 'unset' || vars.VSPO_ENABLED == 'true' && 'true' || vars.VSPO_ENABLED == 'false' && 'false' || 'invalid' }}
+          ENABLED: ${{ (vars.VSPO_ENABLED == 'true' || (vars.VSPO_ENABLED == '' && github.repository == 'Iris752/vspo-discordbot')) }}
+          HOOK_PRESENT: ${{ secrets.DISCORD_WEBHOOK_URL != '' }}
+        run: |
+          echo "VSPO_ENABLED=$SWITCH effective=$ENABLED webhook_present=$HOOK_PRESENT live=$LIVE" | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "$LIVE" = true ] && [ "$HOOK_PRESENT" != true ]; then
+            echo "::error::DISCORD_WEBHOOK_URL is not configured"
+            exit 1
+          fi
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.repository.default_branch }}
