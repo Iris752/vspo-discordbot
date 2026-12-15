@@ -1,4 +1,5 @@
-import json, re, urllib.request, urllib.parse
+import json, re, time, urllib.request, urllib.parse
+from urllib.error import HTTPError
 from datetime import datetime, timezone, timedelta
 from email.utils import parsedate_to_datetime
 from pathlib import Path
@@ -103,7 +104,29 @@ def parse(name, data):
 
 
 def read(name):
-    rows = list(parse(name, get(SOURCES[name])))
+    url = SOURCES[name]
+    try:
+        data = get(url)
+    except HTTPError as exc:
+        if name != "Googleニュース" or exc.code != 429:
+            raise
+        # One bounded retry. If the server asks for more time, defer to the next run.
+        wait = exc.headers.get("Retry-After", "30").strip()
+        if wait.isdecimal():
+            seconds = int(wait)
+        else:
+            try:
+                seconds = parsedate_to_datetime(wait).timestamp() - time.time() + 1
+            except (ValueError, TypeError, OverflowError):
+                raise exc from None
+        if seconds > 60:
+            raise
+        exc.close()
+        delay = max(10, seconds)
+        print(f"::notice::Googleニュース HTTP 429 — {delay:.1f} 秒後に1回だけ再試行")
+        time.sleep(delay)
+        data = get(url)
+    rows = list(parse(name, data))
     if not rows:
         raise ValueError("no entries")
     return rows
