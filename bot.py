@@ -1,9 +1,10 @@
 """ぶいすぽっ！ Information • default mode never posts or writes delivery state."""
 
-import argparse, hashlib, json, os, re, time, unicodedata
+import argparse, json, os, re, time, unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib import request, error
+from news_dedup import keys, prepare, same_story, signature
 from sources import (
     SOURCES,
     MEMBERS,
@@ -118,38 +119,6 @@ def category(i):
             return label
     if n in (OFF, YT, "ストア告知") or n in MEMBERS:
         return "公式"
-
-
-def keys(i):
-    t = norm(i["title"]).split(" - ")[0].split(" | ")[0]
-    t = re.sub("ストリートファイター *6", "スト6", t)
-    # Keep product variants and different creators' videos separate.
-    values = [i["url"]]
-    if i["name"] not in MEMBERS and i["name"] not in (SHOP, YT):
-        values.append(re.sub(r"[^\w]", "", t))
-        rounds = re.findall(r"第\s*([0-9一二三四五六七八九十]+)\s*弾", t)
-        if "ぶいすぽ" in t and not re.search(
-            r"再販|締切|終了|開始|延期|変更|追加|中止|訂正|お詫び|不具合|当選|発送", t
-        ):
-            for partner in (
-                "スト6",
-                "サンリオ",
-                "ローソン",
-                "ファミリーマート",
-                "アニメイト",
-                "ダーツライブ",
-            ):
-                for event in ("くじ", "コラボカフェ", "ポップアップ", "スタンプラリー"):
-                    if partner in t and event in t:
-                        if not rounds:
-                            values.append("ぶいすぽ" + partner + event)
-                        elif event == "くじ" and len(set(rounds)) == 1:
-                            # A prize reveal can reach multiple publishers on the same day.
-                            # Keep different rounds, corrections and later updates separate.
-                            values.append(
-                                f"ぶいすぽ{partner}{event}第{rounds[0]}弾/{i['date'].date()}"
-                            )
-    return [hashlib.sha256(v.encode()).hexdigest() for v in values if v]
 
 
 def payload(i, label, end=None):
@@ -294,8 +263,8 @@ def plan(rows, state, now):
                 + "｜"
                 + v["title"][:230]
             )
-            yield keys(dict(i, url=url + "#" + v["end"] + str(left.days))), body
-    for i in rows:
+            yield keys(dict(i, url=url + "#" + v["end"] + str(left.days))), body, None
+    for i in prepare(rows, state, now):
         if not (
             now - timedelta(hours=72) <= i["date"] <= now
             and i["url"].startswith("https://")
@@ -305,20 +274,26 @@ def plan(rows, state, now):
         label = category(i)
         end = cache.get(i["url"], {}).get("end")
         if label and (not end or date(end) > now):
-            yield keys(i), payload(i, label, date(end) if end else None)
+            yield keys(i), payload(i, label, date(end) if end else None), signature(i)
 
 
 def deliver(queue, state, now, post, commit, limit=10):
     seen = state.setdefault("seen", {})
     count = 0
-    for ids, body in queue:
+    recent = state.setdefault("recent_news", {})
+    for ids, body, story in queue:
         if any(k in seen and now - date(seen[k]) < timedelta(days=30) for k in ids):
+            continue
+        if story and any(same_story(story, old) for old in recent.values()):
+            print("同一ニュースを統合", body["embeds"][0]["title"][:80])
             continue
         if count >= limit:
             print("上限到達。残りは次回の再取得対象です。")
             break
         post(body)
         seen.update({k: now.isoformat() for k in ids})
+        if story:
+            recent[ids[0]] = story
         commit(state)
         count += 1
     return count
@@ -366,11 +341,11 @@ def main():
             time.sleep(1)
         previews.append(body)
 
-    if args.send:
-        save(state)
     count = deliver(
         plan(rows, state, now), state, now, post, save if args.send else lambda s: None
     )
+    if args.send:
+        save(state)
     print("通知件数" if args.send else "プレビュー件数", count)
     if not args.send:
         Path("preview.json").write_text(
