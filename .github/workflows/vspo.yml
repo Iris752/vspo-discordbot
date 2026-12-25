@@ -11,8 +11,8 @@ on:
       mode:
         type: choice
         description: "preview は送信なし、send は本番通知"
-        options: [preview, send]
-        default: preview
+        options: [send, preview]
+        default: send
 permissions:
   contents: write
 concurrency:
