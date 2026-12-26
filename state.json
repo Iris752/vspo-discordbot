@@ -1,7 +1,7 @@
 {
   "products": {
     "https://store.vspo.jp/products/2026vspo-countdown2026-other2": {
-      "checked": "2026-12-26T00:42:09+09:00",
+      "checked": "2026-12-26T17:18:23+09:00",
       "date": "2026-12-25T19:05:03+09:00",
       "end": "2027-01-15T00:00:00+09:00",
       "img": "https://cdn.shopify.com/s/files/1/0629/4054/5211/files/044494712393d66b10e0ac93e912fb93.png?v=1797839612",
@@ -10,7 +10,7 @@
       "title": "ぶいすぽっ！ 年末カウントダウン2026"
     },
     "https://store.vspo.jp/products/ichinoseuruha-birthday2026": {
-      "checked": "2026-12-26T00:42:09+09:00",
+      "checked": "2026-12-26T17:18:23+09:00",
       "date": "2026-12-23T19:18:58+09:00",
       "end": "2027-01-07T00:00:00+09:00",
       "img": "https://cdn.shopify.com/s/files/1/0629/4054/5211/files/03_thumbnail_b9082638-3751-444e-a695-af0bdad35de8.png?v=1797232712",
@@ -91,7 +91,7 @@
       "title": "千燈ゆうひ 誕生日記念2026"
     },
     "https://store.vspo.jp/products/vspo-countdown2026-badges": {
-      "checked": "2026-12-26T00:42:09+09:00",
+      "checked": "2026-12-26T17:18:23+09:00",
       "date": "2026-12-25T19:04:22+09:00",
       "end": "2027-01-15T00:00:00+09:00",
       "img": "https://cdn.shopify.com/s/files/1/0629/4054/5211/files/3b9f4cd7b190bffa10509707484de108.png?v=1797595854",
@@ -100,7 +100,7 @@
       "title": "ぶいすぽっ！ 年末カウントダウン2026 和紙風箔押しランダム缶バッジ＆コンプリートBOX Vol.1~5"
     },
     "https://store.vspo.jp/products/vspo-countdown2026-key": {
-      "checked": "2026-12-26T00:42:09+09:00",
+      "checked": "2026-12-26T17:18:23+09:00",
       "date": "2026-12-25T19:04:45+09:00",
       "end": "2027-01-15T00:00:00+09:00",
       "img": "https://cdn.shopify.com/s/files/1/0629/4054/5211/files/76bce432a012fbbe008cb0ba979ad347.png?v=1797836989",
@@ -109,7 +109,7 @@
       "title": "ぶいすぽっ！ 年末カウントダウン2026 ひつじクッションキーホルダー"
     },
     "https://store.vspo.jp/products/vspo-countdown2026-other": {
-      "checked": "2026-12-26T00:42:09+09:00",
+      "checked": "2026-12-26T17:18:23+09:00",
       "date": "2026-12-25T19:03:41+09:00",
       "end": "2027-01-15T00:00:00+09:00",
       "img": "https://cdn.shopify.com/s/files/1/0629/4054/5211/files/c93ad4cd629a3b3c01f5e0ad646f9e8c_ed4b2b29-4417-42a8-9542-89085f188364.png?v=1797839291",
@@ -118,7 +118,7 @@
       "title": "ぶいすぽっ！ 年末カウントダウン2026 半纏"
     },
     "https://store.vspo.jp/products/vspo-countdown2026-stand": {
-      "checked": "2026-12-26T00:42:09+09:00",
+      "checked": "2026-12-26T17:18:23+09:00",
       "date": "2026-12-25T19:04:02+09:00",
       "end": "2027-01-15T00:00:00+09:00",
       "img": "https://cdn.shopify.com/s/files/1/0629/4054/5211/files/94f60b7b3e8785c8a8d91c7850f1f379.png?v=1797591560",
@@ -999,41 +999,6 @@
       ],
       "people": [],
       "published": "2026-12-23T16:00:02+09:00",
-      "rounds": [],
-      "volumes": [],
-      "years": []
-    },
-    "e60e625e587bd266f4204d40cfc46d1203c6aaf4d5c32050e007b2206dac6e2f": {
-      "dates": [],
-      "grams": [
-        "08bebf63",
-        "1b895a76",
-        "27a943d2",
-        "2b5cf60d",
-        "4487ef55",
-        "6309d9a8",
-        "843d61da",
-        "95ad3feb",
-        "97d1894c",
-        "a155c981",
-        "b11c76d5",
-        "b61862a0",
-        "b7976653",
-        "c2f1c19d",
-        "cbe20740",
-        "cef7a46e",
-        "d1bc3c18",
-        "d3114c65",
-        "e24f3044",
-        "f1f41e0e",
-        "f82d26ac",
-        "fcd43d83",
-        "feb6eb87"
-      ],
-      "group": "",
-      "numbers": [],
-      "people": [],
-      "published": "2026-12-18T16:00:05+09:00",
       "rounds": [],
       "volumes": [],
       "years": []
