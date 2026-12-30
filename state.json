@@ -1,7 +1,7 @@
 {
   "products": {
     "https://store.vspo.jp/products/2026vspo-countdown2026-other2": {
-      "checked": "2026-12-30T17:40:57+09:00",
+      "checked": "2026-12-31T07:30:28+09:00",
       "date": "2026-12-25T19:05:03+09:00",
       "end": "2027-01-15T00:00:00+09:00",
       "img": "https://cdn.shopify.com/s/files/1/0629/4054/5211/files/044494712393d66b10e0ac93e912fb93.png?v=1797839612",
@@ -10,7 +10,7 @@
       "title": "ぶいすぽっ！ 年末カウントダウン2026"
     },
     "https://store.vspo.jp/products/ichinoseuruha-birthday2026": {
-      "checked": "2026-12-30T17:40:57+09:00",
+      "checked": "2026-12-31T07:30:28+09:00",
       "date": "2026-12-23T19:18:58+09:00",
       "end": "2027-01-07T00:00:00+09:00",
       "img": "https://cdn.shopify.com/s/files/1/0629/4054/5211/files/03_thumbnail_b9082638-3751-444e-a695-af0bdad35de8.png?v=1797232712",
@@ -91,7 +91,7 @@
       "title": "千燈ゆうひ 誕生日記念2026"
     },
     "https://store.vspo.jp/products/vspo-countdown2026-badges": {
-      "checked": "2026-12-30T17:40:57+09:00",
+      "checked": "2026-12-31T07:30:28+09:00",
       "date": "2026-12-25T19:04:22+09:00",
       "end": "2027-01-15T00:00:00+09:00",
       "img": "https://cdn.shopify.com/s/files/1/0629/4054/5211/files/3b9f4cd7b190bffa10509707484de108.png?v=1797595854",
@@ -100,7 +100,7 @@
       "title": "ぶいすぽっ！ 年末カウントダウン2026 和紙風箔押しランダム缶バッジ＆コンプリートBOX Vol.1~5"
     },
     "https://store.vspo.jp/products/vspo-countdown2026-key": {
-      "checked": "2026-12-30T17:40:57+09:00",
+      "checked": "2026-12-31T07:30:28+09:00",
       "date": "2026-12-25T19:04:45+09:00",
       "end": "2027-01-15T00:00:00+09:00",
       "img": "https://cdn.shopify.com/s/files/1/0629/4054/5211/files/76bce432a012fbbe008cb0ba979ad347.png?v=1797836989",
@@ -109,7 +109,7 @@
       "title": "ぶいすぽっ！ 年末カウントダウン2026 ひつじクッションキーホルダー"
     },
     "https://store.vspo.jp/products/vspo-countdown2026-other": {
-      "checked": "2026-12-30T17:40:57+09:00",
+      "checked": "2026-12-31T07:30:28+09:00",
       "date": "2026-12-25T19:03:41+09:00",
       "end": "2027-01-15T00:00:00+09:00",
       "img": "https://cdn.shopify.com/s/files/1/0629/4054/5211/files/c93ad4cd629a3b3c01f5e0ad646f9e8c_ed4b2b29-4417-42a8-9542-89085f188364.png?v=1797839291",
@@ -118,7 +118,7 @@
       "title": "ぶいすぽっ！ 年末カウントダウン2026 半纏"
     },
     "https://store.vspo.jp/products/vspo-countdown2026-stand": {
-      "checked": "2026-12-30T17:40:57+09:00",
+      "checked": "2026-12-31T07:30:28+09:00",
       "date": "2026-12-25T19:04:02+09:00",
       "end": "2027-01-15T00:00:00+09:00",
       "img": "https://cdn.shopify.com/s/files/1/0629/4054/5211/files/94f60b7b3e8785c8a8d91c7850f1f379.png?v=1797591560",
@@ -252,73 +252,6 @@
       "people": [],
       "published": "2026-12-23T16:00:00+09:00",
       "rounds": [],
-      "volumes": [],
-      "years": []
-    },
-    "336812d891485642c49cc7791aaf10a6ee62be34caecba6f26eeb90fcbe95a92": {
-      "dates": [],
-      "grams": [
-        "0f89e5bf",
-        "16ccafc6",
-        "17e05bd6",
-        "1b2084a7",
-        "1b908339",
-        "26f8567f",
-        "2c580556",
-        "2ca83bed",
-        "32255c62",
-        "32284831",
-        "41bd5efb",
-        "422ae765",
-        "43e2c72f",
-        "4adf01fc",
-        "4f09ec65",
-        "5802c3ef",
-        "5e9e84ed",
-        "5f63eb76",
-        "66ffe87d",
-        "67b606cb",
-        "6f94928a",
-        "70ff28a0",
-        "77198a23",
-        "7abb5084",
-        "8c7e9fb8",
-        "8d5c2eb5",
-        "8e3545d6",
-        "967f008b",
-        "a37f57b1",
-        "a61962fd",
-        "acfa91e5",
-        "afd7000c",
-        "ba60d01b",
-        "c2bcd70a",
-        "c35b490f",
-        "c3e8951e",
-        "cb841140",
-        "d1fe2265",
-        "d5f3e883",
-        "d6347d3c",
-        "de762d8c",
-        "e335ab9d",
-        "e7502656",
-        "eb6f1cbf",
-        "eb9fd633",
-        "fb23779c",
-        "ff285704"
-      ],
-      "group": "28a636e798c857be81cbe91d3ea1ff647bbf81c0b1d2cd5c1e823d75260b5900",
-      "numbers": [
-        "6",
-        "1",
-        "4"
-      ],
-      "people": [
-        "3556ec0fdcec"
-      ],
-      "published": "2026-12-23T07:30:02+09:00",
-      "rounds": [
-        "第1弾"
-      ],
       "volumes": [],
       "years": []
     },
@@ -890,73 +823,6 @@
       ],
       "published": "2026-12-23T17:59:00+09:00",
       "rounds": [],
-      "volumes": [],
-      "years": []
-    },
-    "8a6df60fb5d3d5b0359f93922389c28b18c79f73a7f0fafa85ba9a76aee4389b": {
-      "dates": [],
-      "grams": [
-        "0f89e5bf",
-        "16ccafc6",
-        "17e05bd6",
-        "1b2084a7",
-        "1b908339",
-        "26f8567f",
-        "2c580556",
-        "2ca83bed",
-        "32255c62",
-        "32284831",
-        "41bd5efb",
-        "422ae765",
-        "43e2c72f",
-        "4adf01fc",
-        "4f09ec65",
-        "5802c3ef",
-        "5e9e84ed",
-        "5f63eb76",
-        "66ffe87d",
-        "67b606cb",
-        "6f94928a",
-        "70ff28a0",
-        "77198a23",
-        "7abb5084",
-        "8c7e9fb8",
-        "8d5c2eb5",
-        "8e3545d6",
-        "967f008b",
-        "a37f57b1",
-        "a61962fd",
-        "acfa91e5",
-        "afd7000c",
-        "ba60d01b",
-        "c2bcd70a",
-        "c35b490f",
-        "c3e8951e",
-        "cb841140",
-        "d1fe2265",
-        "d5f3e883",
-        "d6347d3c",
-        "de762d8c",
-        "e335ab9d",
-        "e7502656",
-        "eb6f1cbf",
-        "eb9fd633",
-        "fb23779c",
-        "ff285704"
-      ],
-      "group": "28a636e798c857be81cbe91d3ea1ff647bbf81c0b1d2cd5c1e823d75260b5900",
-      "numbers": [
-        "6",
-        "1",
-        "4"
-      ],
-      "people": [
-        "3556ec0fdcec"
-      ],
-      "published": "2026-12-23T07:30:02+09:00",
-      "rounds": [
-        "第1弾"
-      ],
       "volumes": [],
       "years": []
     },
